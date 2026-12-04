@@ -8,7 +8,7 @@ context: |
   Fork-only changes branch from release/fork and are merged with a pull request inside the fork. Every fork
   feature, however small, goes through that pull request; release/fork never receives a direct commit or push.
   Changes meant for upstream branch from upstream/master. Fork releases are built from release/fork by the workspace
-  workflow pp-release.yml, see AGENTS.md, Rule 4.
+  workflow pp-release.yml, see the fork-release skill.
   All builds and tests run in Docker via scripts/dev.sh. Never plan steps that install tools on the host.
   Everything is public: artifacts must not contain personal or financial data (names, IBANs, account numbers,
   amounts, holdings). Use anonymized examples only.
@@ -22,7 +22,7 @@ rules:
   tasks:
     - Include tests for business logic, run with scripts/dev.sh test
     - For fork-only changes, include the pull request into release/fork; for upstream changes, the pull request into upstream/master
-    - For PDF importers, include an anonymized test sample (see AGENTS.md, Rule 2)
+    - For PDF importers, include an anonymized test sample (see the pdf-importer skill)
 
 # Project context (optional)
 # Add only constraints that should guide OpenSpec artifacts and workflows.

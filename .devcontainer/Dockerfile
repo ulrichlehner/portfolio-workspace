@@ -1,7 +1,7 @@
 # Dev environment for Portfolio Performance: Java 21 and Maven as used by upstream CI,
 # plus Node.js and the OpenSpec CLI for spec-driven planning. Used by the dev container
 # and by scripts/dev.sh and scripts/openspec.
-FROM maven:3.9-eclipse-temurin-21
+FROM maven:3.10.0-eclipse-temurin-27
 
 # Shell tools for the dev container (.devcontainer/zshrc). The Ubuntu base image strips
 # /usr/share/doc, where fzf keeps its zsh key bindings, so that one folder is let back in.

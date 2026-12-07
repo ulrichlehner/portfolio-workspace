@@ -3,9 +3,9 @@
   // scripts/dev.sh starts Docker itself, so call it directly. "Build app" and "Run app" need a macOS host.
   "version": "2.0.0",
   "tasks": [
-    { "label": "Test: unit", "type": "shell", "command": "scripts/dev.sh test", "problemMatcher": [] },
-    { "label": "Test: integration", "type": "shell", "command": "scripts/dev.sh test-tools", "problemMatcher": [] },
-    { "label": "Test: all", "type": "shell", "command": "scripts/dev.sh test && scripts/dev.sh test-tools", "problemMatcher": [] },
+    { "label": "Test: unit", "type": "shell", "command": "scripts/dev.sh test-tools", "problemMatcher": [] },
+    { "label": "Test: PP core", "type": "shell", "command": "scripts/dev.sh test", "problemMatcher": [] },
+    { "label": "Test: all", "type": "shell", "command": "scripts/dev.sh test-tools", "problemMatcher": [] },
     { "label": "Build app", "type": "shell", "command": "scripts/dev.sh app", "problemMatcher": [] },
     { "label": "Run app", "type": "shell", "command": "scripts/dev.sh run-app", "problemMatcher": [] },
     { "label": "Secret scan", "type": "shell", "command": "sh .agents/scripts/secret-scan.sh", "problemMatcher": [] },

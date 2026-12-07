@@ -63,12 +63,14 @@ the m2e changes to `*/.project` ([details](docs/dev-container.md)).
 
 ## Tests
 
-These scripts start Docker themselves; call them directly, not through `./agent`.
+This workspace tests only its own code. PP's tests belong to upstream: its CI gates every PP pull
+request, and you run them locally before one. The scripts start Docker themselves; call them directly.
 
-- Unit: `scripts/dev.sh test` (PP core JUnit tests and Checkstyle in Docker; needs the fork in `portfolio/`)
-- Integration: `scripts/dev.sh test-tools` (synthetic workspace tooling tests in Docker)
+- Unit: `scripts/dev.sh test-tools` (workspace tooling in `scripts/`; CI job `test`)
+- Integration: none - the tooling uses no services
 - End-to-end: none - manual app tests with `scripts/dev.sh app` (`local-testing` skill)
-- All: `scripts/dev.sh test && scripts/dev.sh test-tools`
+- All: `scripts/dev.sh test-tools`
+- PP code: `scripts/dev.sh test` (upstream core tests and Checkstyle on the fork in `portfolio/`)
 
 ## Stack
 

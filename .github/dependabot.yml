@@ -20,10 +20,14 @@ updates:
       actions-major: { patterns: ["*"], update-types: [major] }
     commit-message: { prefix: ci }
 
-  # Base images in .devcontainer/Dockerfile (Maven/JDK, Node.js, gitleaks). Also used by scripts/dev.sh.
+  # Base images in .devcontainer/Dockerfile (Node.js, gitleaks). Also used by scripts/dev.sh.
+  # Maven and the JDK follow upstream PP's CI (portfolio/.github/workflows/main.yml), not the latest tag:
+  # Dependabot once took 3.9-eclipse-temurin-21 to 3.10.0-eclipse-temurin-27 as a "minor" update.
   - package-ecosystem: docker
     directory: /.devcontainer
-    ignore: [{ dependency-name: "*agent-playbook/devcontainer" }]
+    ignore:
+      - dependency-name: "*agent-playbook/devcontainer"
+      - dependency-name: maven
     schedule: { interval: weekly }
     groups:
       docker: { patterns: ["*"], update-types: [minor, patch] }

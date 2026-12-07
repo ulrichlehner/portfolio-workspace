@@ -72,8 +72,9 @@ These scripts start Docker themselves; call them directly, not through `./agent`
 
 ## Stack
 
-- eclipse-temurin 21: `.devcontainer/Dockerfile` (`maven:3.9-eclipse-temurin-21`), `.github/workflows/pp-release.yml`
-- maven 3.9: `.devcontainer/Dockerfile`, `.github/workflows/pp-release.yml` (pinned 3.9.16)
+- eclipse-temurin 21: `.devcontainer/Dockerfile` (`maven:3.9.16-eclipse-temurin-21`), `.github/workflows/pp-release.yml`;
+  follows upstream CI (`portfolio/.github/workflows/main.yml`), never newer
+- maven 3.9: `.devcontainer/Dockerfile`, `.github/workflows/pp-release.yml` (3.9.16, as upstream CI)
 - nodejs 22: `.devcontainer/Dockerfile` (`node:22-slim`)
 - openspec 1.14: `.devcontainer/Dockerfile` (`OPENSPEC_VERSION`); run `scripts/openspec update` after a change
 - starship 1.27: `.devcontainer/Dockerfile` (`STARSHIP_VERSION`)

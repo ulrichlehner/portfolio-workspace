@@ -23,12 +23,18 @@ if [ "v${current#v}" = "$latest" ]; then
 fi
 
 report="$(mktemp)"
+osver() { sed -n 's/.*"@fission-ai\/openspec": *"\([^"]*\)".*/\1/p' .agents/sandbox/package.json 2>/dev/null; }
+os_old="$(osver)"
 curl -fsSL "https://raw.githubusercontent.com/$REPO/$latest/install.sh" |
   AGENT_PLAYBOOK_REPO="$REPO" AGENT_PLAYBOOK_REF="$latest" AGENT_NO_INSTALL=1 sh -s -- --no-openspec --skip-workflows > "$report" 2>&1
 
+os_new="$(osver)"
+openspec=""
+if [ -d openspec ] && [ -f .agents/skills/.openspec-target ] && [ "$os_old" != "$os_new" ]; then openspec="$os_old -> $os_new"; fi
 replaced="$(sed -n '/^Replaced hand edits/,/^[^ ]/p' "$report" | grep '^  - ' || true)"
 skipped="$(sed -n '/^Skipped workflow files/,/^---/p' "$report" | grep '^  - ' || true)"
 pending="$(sh .agents/skills/migrate/migrate.sh | sed 's|^\.agents/migrations/||; s|\.md$||')"
+guides="$(sh .agents/scripts/guides.sh --open 2>/dev/null | sed 's/^- \([^:]*\):.*/\1/' | paste -sd, - | sed 's/,/, /g' || true)"
 notes="$(gh api "repos/$REPO/releases/tags/$latest" --jq .body 2>/dev/null | sed 's/^#/###/' || true)"
 
 {
@@ -41,7 +47,7 @@ notes="$(gh api "repos/$REPO/releases/tags/$latest" --jq .body 2>/dev/null | sed
   echo "## Checks"
   echo
   echo "- Installer run with \`--no-openspec --skip-workflows\` -> pass"
-  echo "- Checks do not start on PRs opened by GitHub Actions. Push a commit or close and reopen this PR to run them."
+  echo "- Other checks: GitHub holds them on PRs opened by GitHub Actions until someone approves them (\"Approve workflows to run\" on this PR). A push by your agent starts them too."
   echo
   echo "---"
   echo "Result:    the playbook files match $latest."
@@ -50,14 +56,24 @@ notes="$(gh api "repos/$REPO/releases/tags/$latest" --jq .body 2>/dev/null | sed
     printf '%s\n' "$replaced" | sed 's/^  - /           - /'
   fi
   if [ -n "$skipped" ]; then
-    echo "Needs you: workflow files were not changed (the Actions token cannot). Run the installer once by hand to update them:"
+    echo "Workflows: the Actions token cannot change workflow files. Your agent finishes this PR at the next session start (it runs \`./agent update\` on this branch and pushes), or run it yourself:"
     printf '%s\n' "$skipped" | sed 's/^  - /           - /'
   fi
+  if [ -n "$openspec" ]; then
+    echo "OpenSpec:  the sandbox moves OpenSpec $openspec. Your agent refreshes its skills at the next session start (it runs \`./agent update\` on this branch and pushes), or run it yourself."
+  fi
   if [ -n "$pending" ]; then
-    echo "Migrations: the new standards need changes to project content. The next agent session applies them in their own PR:"
+    echo "Migrations: the new standards need changes to project content. After the merge, your agent offers them at the start of the next session; you approve them:"
     printf '%s\n' "$pending" | sed 's/^/           - /'
   fi
-  echo "Next:      merge. The next push to the default branch checks for a newer release."
+  if [ -n "$guides" ]; then
+    echo "Guides:    optional standards not chosen yet ($guides). After the merge, your agent offers them; you pick."
+  fi
+  if [ -n "$pending" ]; then
+    echo "Next:      you merge this PR, then start your agent and approve the migrations."
+  else
+    echo "Next:      you merge this PR. Nothing else to do."
+  fi
 } > "$body"
 
 { echo "update=true"; echo "version=$latest"; } >> "$out"

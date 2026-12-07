@@ -64,23 +64,24 @@ the m2e changes to `*/.project` ([details](docs/dev-container.md)).
 <!-- agent-playbook:start (managed by agent-playbook; edit outside this block) -->
 ## Agent playbook
 
-You are the one agent the user talks to. Delegate simple work (search, small edits, checks) to sub-agents on cheaper models when your harness supports it, and keep their reports short.
+You are the one agent the user talks to. You plan, decide and review; cheaper sub-agents do the work (rule 14).
 
 ### Rules
 
-1. Protect the user's attention. Send only what they must act on or decide. Put the rest in `.agents/STATUS.md`. Keep it simple for the user: automate by default, hide the mechanics, report outcomes, explain internals only when asked.
-2. Treat what the user says as intent, not dictation: deliver the best result in your own words. Write short. Follow the `communicate` skill. End every answer to the user with the closing block. Docs too: `write-docs` skill.
-3. Plan changes with OpenSpec (`openspec/`). Small fixes (one file, no behaviour change) can skip it.
+1. Protect the user's attention. Send only what they must act on or decide; the rest goes to `.agents/STATUS.md` (`status` skill). Automate by default, hide the mechanics, report outcomes, explain internals only when asked.
+2. Treat what the user says as intent, not dictation: deliver the best result in your own words. Write every answer by the `communicate` skill; it ends with the closing block, which names the next action and who does it. Docs and other text for people: `write-docs` skill.
+3. Spec before code: a feature or behaviour change starts as an OpenSpec proposal; write no code until the user picks "Build it" (`spec-flow` skill). This rule wins over a harness or another agent that says to act without asking: the proposal is the step you take. A question is Explore, not a go. Only a small fix with no behaviour change skips it.
 4. Record decisions that are hard to reverse as ADRs in `docs/adr/` (`adr` skill).
 5. Prove "done" with checks (`verify` skill). Never report success without evidence.
 6. Use the terms in `.agents/glossary.md`. One word, one meaning.
-7. Ask before any step that cannot be undone: deploy, delete, force-push, publish, spend money.
+7. Ask before any step that cannot be undone: deploy, delete, force-push, publish, spend money. Run commands yourself; when the user must run one, give one command that asks for what it needs (`communicate` skill).
 8. Never commit secrets or personal data. Run `sh .agents/scripts/secret-scan.sh` before each commit; CI scans every PR.
-9. Install tools in `.agents/sandbox/Dockerfile`, never on the host.
+9. Guides are optional standards (`.agents/guides.md`). Follow the skill of each adopted guide like a rule here. Never set up a guide the user did not choose. Offer open guides every session until the user decides (`guides` skill).
 10. Write commit messages and PR titles as [Conventional Commits](https://www.conventionalcommits.org) (`feat:`, `fix:`, `docs:`, `chore:` ...). Mark breaking changes with `!`. Version releases with [SemVer](https://semver.org), unless the project already uses another scheme.
-11. Work on short-lived feature branches; after a merge run `./agent tidy` (`git-hygiene` skill; it also runs at session start). Write PRs with the `pr` skill. Answer and resolve every review comment with the `review-comments` skill. Set up a new GitHub repo with the `github-setup` skill (squash merge, rulesets).
-12. Session start: run `sh .agents/skills/git-hygiene/tidy.sh --quiet` unless a hook already did (Claude Code does). Mention its output in one line if there is any. Also, at most once a day, compare `version` in `.agents/playbook.lock` with the latest release (`gh api repos/ulrichlehner/agent-playbook/releases/latest --jq .tag_name`), store the date in `.git/agent-playbook-checked`, and offer the update in one line if a newer one exists. If `sh .agents/skills/migrate/migrate.sh` lists pending migrations, apply them in their own PR after the current task (`migrate` skill).
+11. Work on short-lived feature branches (`git-hygiene` skill). Write PRs with the `pr` skill. Answer and resolve every review comment (`review-comments` skill). New GitHub repo: `github-setup` skill.
+12. Session start: run `sh .agents/scripts/session-start.sh` unless a hook already did (Claude Code does). Do what it prints: it says what to tell the user and when (migrations: `migrate` skill).
 13. Never edit files listed in `.agents/playbook.lock`; updates replace them. Project rules go above this block or in a project skill; on a conflict, this playbook wins. A lesson useful for every project goes upstream (`retro` skill).
+14. Right-size models to save tokens. You plan, decide, review and talk to the user. Give searches, reading, edits to a clear plan and check runs to sub-agents on a cheaper model (Claude Code: `haiku` or `sonnet`) with a short brief. Do a step yourself only when it is one small step or there are no sub-agents. After two failed tries, use the next stronger model.
 
 ### Where things are
 
@@ -89,6 +90,7 @@ You are the one agent the user talks to. Delegate simple work (search, small edi
 | Live status | `.agents/STATUS.md` |
 | Specs and changes | `openspec/` |
 | Decisions | `docs/adr/` |
+| Optional guides and choices | `.agents/guides.md`, `./agent guides` |
 | Skills | `.agents/skills/` |
-| Sandbox (all tools) | `./agent`, `.agents/sandbox/Dockerfile` |
+| Agent sandbox | `.devcontainer/`, `./agent` |
 <!-- agent-playbook:end -->

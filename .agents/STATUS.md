@@ -7,8 +7,7 @@ Updated: 2026-12-07
 
 ## Needs you
 
-- Merge the playbook 0.39.2 update PR (`chore/playbook-0.39.2`).
-- Review upstream playbook PR ulrichlehner/agent-playbook#170: until it ships, the `devcontainer` check fails on PRs that change `.devcontainer/` (it expects the user `node`; this workspace uses `root`).
+- Merge the playbook 0.39.4 update PR (#8).
 - Rebuild the dev container (Node.js 24, gitleaks).
 - In Codex, run `/hooks` once and trust the playbook hooks (session start, after push).
 
@@ -16,8 +15,7 @@ Updated: 2026-12-07
 
 | Workstream | State | Next step | Blocker |
 | --- | --- | --- | --- |
-| playbook 0.39.2 | review | merge | none |
-| devcontainer-check remoteUser (agent-playbook#170) | review | merge upstream, then update here | none |
+| playbook 0.39.4 (#8) | review | merge | none |
 | nodejs-24 (#6) | done | none | none |
 | pin-jdk-21 (#4) | done | none | none |
 | ci-test-tools (#5) | done | none | none |

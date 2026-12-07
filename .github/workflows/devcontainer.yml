@@ -1,0 +1,19 @@
+# Starts the dev container the way VS Code does, with its features, whenever a PR changes it (a playbook update
+# too): a container the editor cannot open never merges (verify skill).
+name: devcontainer
+on:
+  pull_request:
+    paths: ['.devcontainer/**']
+permissions:
+  contents: read
+# A new push replaces the run for the old one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - run: sh .agents/scripts/devcontainer-check.sh

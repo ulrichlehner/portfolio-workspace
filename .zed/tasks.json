@@ -1,9 +1,9 @@
 // Commands of this project. Keep the same labels in .vscode/tasks.json (editor-check.sh compares them).
 // scripts/dev.sh starts Docker itself, so call it directly. "Build app" and "Run app" need a macOS host.
 [
-  { "label": "Test: unit", "command": "scripts/dev.sh test" },
-  { "label": "Test: integration", "command": "scripts/dev.sh test-tools" },
-  { "label": "Test: all", "command": "scripts/dev.sh test && scripts/dev.sh test-tools" },
+  { "label": "Test: unit", "command": "scripts/dev.sh test-tools" },
+  { "label": "Test: PP core", "command": "scripts/dev.sh test" },
+  { "label": "Test: all", "command": "scripts/dev.sh test-tools" },
   { "label": "Build app", "command": "scripts/dev.sh app" },
   { "label": "Run app", "command": "scripts/dev.sh run-app" },
   { "label": "Secret scan", "command": "sh .agents/scripts/secret-scan.sh" },

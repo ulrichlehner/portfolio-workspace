@@ -1,0 +1,20 @@
+# Tests of this workspace's own code (scripts/), in the dev image, like `scripts/dev.sh test-tools` locally.
+# PP's own tests are not run here: upstream CI gates them (portfolio/.github/workflows/main.yml).
+name: test
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - name: Workspace tooling tests
+        run: scripts/dev.sh test-tools

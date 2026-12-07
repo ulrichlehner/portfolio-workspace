@@ -12,6 +12,9 @@ concurrency:
   cancel-in-progress: true
 jobs:
   start:
+    # A release PR moves the FROM tag to an image that only the release publishes, so it cannot start yet. The
+    # sandbox job in ci.yml checked that image on the PR that changed it, so the check skips release PRs.
+    if: ${{ !startsWith(github.head_ref, 'release-please--') }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

@@ -1,6 +1,6 @@
 #!/bin/sh
 # devcontainer-check.sh: start the dev container the way VS Code does (devcontainer CLI, with its features) and
-# check what the editor needs first: the user node can write its home (~/.vscode-server), and the host's Docker
+# check what the editor needs first: the editor's user (remoteUser, default node) can write its home (~/.vscode-server), and the host's Docker
 # answers when a feature asks for it. "Done" for a .devcontainer/ change means this passed (verify skill).
 # Runs on the host or in CI, where Docker is; needs npx. In CI (a throwaway machine) the login volume first gets
 # another owner, as on a machine where an older playbook or another user created it.
@@ -21,8 +21,11 @@ log="$(mktemp)"
 # shellcheck disable=SC2086
 $CLI up --workspace-folder . --remove-existing-container >"$log" 2>&1 || { tail -40 "$log"; rm -f "$log"; exit 1; }
 rm -f "$log"
+# The editor's user: remoteUser in devcontainer.json (JSONC: lines that start with // are comments), else node.
+user="$(grep -v '^[[:space:]]*//' "$cfg" | sed -n 's/.*"remoteUser"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1)"
+user="${user:-node}"
 # shellcheck disable=SC2016 # expands in the container
-probe='test "$(id -un)" = node && mkdir -p "$HOME/.vscode-server/bin" && touch "$HOME/.vscode-server/.check" && echo "home: writable"'
+probe='test "$(id -un)" = '"$user"' && mkdir -p "$HOME/.vscode-server/bin" && touch "$HOME/.vscode-server/.check" && echo "home: writable"'
 grep -q 'docker-outside-of-docker\|docker-in-docker' "$cfg" && probe="$probe && docker ps >/dev/null && echo 'docker: answers'"
 # shellcheck disable=SC2086
 $CLI exec --workspace-folder . sh -c "$probe"

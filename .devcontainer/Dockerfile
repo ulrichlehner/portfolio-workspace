@@ -36,5 +36,8 @@ RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
 ARG OPENSPEC_VERSION=1.14.3
 RUN npm install -g "@fission-ai/openspec@${OPENSPEC_VERSION}" && npm cache clean --force
 
+# Secret scanner for .agents/scripts/secret-scan.sh (./agent runs it in this image), from its official image
+COPY --from=ghcr.io/gitleaks/gitleaks:v8.30.1 /usr/bin/gitleaks /usr/local/bin/gitleaks
+
 ENV MAVEN_OPTS=-Xmx4g \
     OPENSPEC_TELEMETRY=0

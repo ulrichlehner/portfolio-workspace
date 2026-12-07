@@ -39,6 +39,7 @@
   },
 
   "remoteUser": "root",
+  "containerUser": "root",
   "init": true,
 
   "features": {

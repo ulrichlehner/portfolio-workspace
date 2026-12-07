@@ -25,6 +25,9 @@ updates:
     directory: /.devcontainer
     ignore: [{ dependency-name: "*agent-playbook/devcontainer" }]
     schedule: { interval: weekly }
+    groups:
+      docker: { patterns: ["*"], update-types: [minor, patch] }
+      docker-major: { patterns: ["*"], update-types: [major] }
     commit-message: { prefix: chore, include: scope }
 
   # Examples. Use the ecosystems this project has (npm, pip, uv, cargo, gomod, maven, gradle, docker, ...).

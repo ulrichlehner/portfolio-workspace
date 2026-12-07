@@ -61,6 +61,24 @@ the m2e changes to `*/.project` ([details](docs/dev-container.md)).
    Sub-agents never switch branches, commit, push or open PRs unless assigned.
 9. PRs and commits in English, the PP forum in German. No AI attribution in anything that goes upstream.
 
+## Tests
+
+These scripts start Docker themselves; call them directly, not through `./agent`.
+
+- Unit: `scripts/dev.sh test` (PP core JUnit tests and Checkstyle in Docker; needs the fork in `portfolio/`)
+- Integration: `scripts/dev.sh test-tools` (synthetic workspace tooling tests in Docker)
+- End-to-end: none - manual app tests with `scripts/dev.sh app` (`local-testing` skill)
+- All: `scripts/dev.sh test && scripts/dev.sh test-tools`
+
+## Stack
+
+- eclipse-temurin 21: `.devcontainer/Dockerfile` (`maven:3.9-eclipse-temurin-21`), `.github/workflows/pp-release.yml`
+- maven 3.9: `.devcontainer/Dockerfile`, `.github/workflows/pp-release.yml` (pinned 3.9.16)
+- nodejs 22: `.devcontainer/Dockerfile` (`node:22-slim`)
+- openspec 1.14: `.devcontainer/Dockerfile` (`OPENSPEC_VERSION`); run `scripts/openspec update` after a change
+- starship 1.27: `.devcontainer/Dockerfile` (`STARSHIP_VERSION`)
+- gitleaks 8.30: `.devcontainer/Dockerfile` (`gitleaks:v8.30.1`)
+
 <!-- agent-playbook:start (managed by agent-playbook; edit outside this block) -->
 ## Agent playbook
 

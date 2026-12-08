@@ -10,6 +10,8 @@ Updated: 2026-12-07
 - Merge the playbook 0.39.4 update PR (#8).
 - Rebuild the dev container (Node.js 24, gitleaks).
 - In Codex, run `/hooks` once and trust the playbook hooks (session start, after push).
+- Run the playbook installer once by hand to update the skipped workflow files.
+- In Codex, run /hooks once and trust the playbook hooks, so session start and after-push run.
 
 ## Workstreams
 
